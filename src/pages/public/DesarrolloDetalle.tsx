@@ -11,6 +11,7 @@ import { useOnScroll } from '@/shared/hooks/useScrollFx'
 import { ROUTES } from '@/shared/router/routes'
 import { VisorFotos } from '@/components/VisorFotos'
 import { CarruselFotos } from '@/components/CarruselFotos'
+import { TextoEnColumnas } from '@/components/TextoEnColumnas'
 import { CercaniasRadar } from '@/components/CercaniasRadar'
 import { guardarOrigenClic, separarEntrada, suavizar, tomarOrigenClic } from '@/shared/utils/desarrolloUi'
 import logoIcon from '@/assets/logo-icon.png'
@@ -186,11 +187,7 @@ function Ficha({ slug }: { slug: string | undefined }) {
           <p className="rd-kicker">El proyecto</p>
           <p className="rd-lead">{entrada}</p>
         </div>
-        <div className="rd-body">
-          {resto.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
-        </div>
+        <TextoEnColumnas parrafos={resto} />
         {features.length > 0 && (
           <div className="rd-amen">
             {amenities.length > 0 && (
