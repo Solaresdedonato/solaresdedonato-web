@@ -1038,6 +1038,8 @@ footer { background: var(--negro); }
 /* 3. Ficha: el texto del proyecto ocupa todo el ancho (fluye en 2 columnas). */
 .rd-story { grid-template-columns: 4fr 8fr; gap: 5vw; padding-left: max(6vw, calc((100vw - 1520px) / 2)); padding-right: max(6vw, calc((100vw - 1520px) / 2)); }
 .rd-body { columns: 2 320px; column-gap: 56px; }
+/* Sin margen al final: si no, cuenta como una línea más y la columna izquierda queda más larga. */
+.rd-body p:last-child { margin-bottom: 0; }
 .rd-body p { break-inside: auto; }
 .rd .rd-body p { font-size: var(--rd-txt); }
 @media (max-width: 900px) { .rd-story { grid-template-columns: 1fr; } }
