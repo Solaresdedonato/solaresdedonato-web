@@ -73,7 +73,7 @@ export function CarruselFotos({ fotos, nombre, onAmpliar }: CarruselFotosProps) 
               aria-hidden={i !== index}
               aria-label={`Ampliar foto ${i + 1} de ${total}`}
             >
-              <img src={src(u, 1920)} alt="" decoding="async" onError={alFallarUsarOriginal(mediaUrl(u))} />
+              <img src={src(u, 1920)} alt={`${nombre}, foto ${i + 1} de ${total}`} decoding="async" onError={alFallarUsarOriginal(mediaUrl(u))} />
             </button>
           ) : null,
         )}
