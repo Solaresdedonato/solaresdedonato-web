@@ -4,6 +4,7 @@ import { useDesarrolloPorSlug, useDesarrollosPublicados } from '@/features/desar
 import { ESTADO_LABELS } from '@/features/desarrollo/schemas/desarrollo.schema'
 import { mediaUrl } from '@/shared/utils/mediaUrl'
 import { useImagenOptima } from '@/shared/utils/imagenOptima'
+import { useMetaDePagina } from '@/shared/utils/seo'
 import { sinGuiones } from '@/shared/utils/sinGuiones'
 import { esVideoServidoPorApi, videoEmbedUrl } from '@/shared/utils/videoEmbedUrl'
 import { useOnScroll } from '@/shared/hooks/useScrollFx'
@@ -73,6 +74,19 @@ function Ficha({ slug }: { slug: string | undefined }) {
   const { clase: claseApertura, style: estiloApertura } = useAperturaCircular()
   const [fotoAbierta, setFotoAbierta] = useState<number | null>(null)
   const progresoRef = useRef<HTMLSpanElement | null>(null)
+
+  // Título y descripción propios de cada ficha (para Google y para compartir el link).
+  useMetaDePagina(
+    desarrollo
+      ? {
+          titulo: `${sinGuiones(desarrollo.nombre, ' ').trim()} · ${sinGuiones(desarrollo.direccion).trim()}, ${desarrollo.zona.trim()} | Solares de Donato`,
+          descripcion: `${sinGuiones(desarrollo.nombre, ' ').trim()} en ${sinGuiones(desarrollo.direccion).trim()}, ${desarrollo.zona.trim()}. ${
+            desarrollo.estado === 'en-pozo' ? 'Departamentos en pozo' : 'Desarrollo entregado'
+          } de Solares de Donato, desarrolladora inmobiliaria con más de 25 años: fotos, planos y consultas.`.slice(0, 160),
+          ruta: `/desarrollos/${desarrollo.slug}`,
+        }
+      : null,
+  )
 
   useOnScroll(() => {
     const el = progresoRef.current
