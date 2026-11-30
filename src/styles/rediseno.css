@@ -372,9 +372,10 @@ a.rd-c-item:hover span { color: var(--dorado); }
 .rd-collage .rd-shot:nth-child(6n + 5) { grid-column: 1 / span 5; aspect-ratio: 3 / 4; margin-top: 4vh; }
 .rd-collage .rd-shot:nth-child(6n + 6) { grid-column: 7 / span 5; aspect-ratio: 2 / 1.1; margin-top: 22vh; }
 .rd-collage .rd-shot:only-child { grid-column: 1 / -1; aspect-ratio: 16 / 8; margin: 0; }
-.rd-videos { display: grid; gap: 4vw; margin-top: 10vh; }
-.rd-video { aspect-ratio: 16 / 9; border-radius: 999px 999px 0 0; overflow: hidden; outline: 1px solid var(--dorado-borde); outline-offset: 14px; max-width: 1100px; width: 100%; margin: 0 auto; }
-.rd-video iframe, .rd-video video { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+.rd-videos { display: grid; gap: 4vw; margin-top: 8vh; }
+/* Mismo recuadro que el carrusel de fotos: rectángulo 16:9, borde fino, fondo oscuro. */
+.rd-video { aspect-ratio: 16 / 9; width: min(100%, calc(78vh * 16 / 9)); margin: 0 auto; overflow: hidden; background: #0d0d0d; border: 1px solid var(--rd-linea); }
+.rd-video iframe, .rd-video video { width: 100%; height: 100%; border: 0; display: block; background: #0d0d0d; object-fit: contain; }
 
 /* Cercanías: radar */
 .rd-near {
