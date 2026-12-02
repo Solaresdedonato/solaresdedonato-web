@@ -1390,3 +1390,6 @@ nav .nav-cta:hover { background: var(--dorado); color: var(--negro); }
 
 /* Galería en pila: las flechas y el contador quedan siempre por encima de las fotos. */
 .rd-car-flecha, .rd-car-contador { z-index: 40; }
+
+/* Galería en pila: las fotos verticales se ven enteras (zoom out), con márgenes oscuros a los costados. */
+.rd-car-slide img.vertical { object-fit: contain; }

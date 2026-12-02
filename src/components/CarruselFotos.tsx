@@ -133,7 +133,17 @@ export function CarruselFotos({ fotos, nombre, onAmpliar }: CarruselFotosProps) 
               aria-hidden={k !== 0}
               aria-label={`Ampliar foto ${i + 1} de ${total}`}
             >
-              <img src={src(u, 1920)} alt={`${nombre}, foto ${i + 1} de ${total}`} decoding="async" onError={alFallarUsarOriginal(mediaUrl(u))} />
+              <img
+                src={src(u, 1920)}
+                alt={`${nombre}, foto ${i + 1} de ${total}`}
+                decoding="async"
+                onError={alFallarUsarOriginal(mediaUrl(u))}
+                // Las fotos verticales se muestran enteras (sin recortar), con márgenes oscuros.
+                onLoad={(e) => {
+                  const img = e.currentTarget
+                  img.classList.toggle('vertical', img.naturalHeight > img.naturalWidth)
+                }}
+              />
             </button>
           )
         })}
