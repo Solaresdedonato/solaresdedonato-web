@@ -1360,3 +1360,14 @@ nav .nav-cta:hover { background: var(--dorado); color: var(--negro); }
   .rd-brokers .rd-sec-split > :first-child { grid-column: 1 / 3; }
   .rd-brokers .rd-sec-split > .rd-muted { grid-column: 3 / 5; }
 }
+
+
+/* Brokers: cada título de beneficio queda centrado a la altura de su ícono redondo. */
+.rd-brk-fila .rd-brk-ic { margin-top: 0; }
+.rd-brk-fila .rd-brk-item strong { display: flex; align-items: center; min-height: 29px; }
+
+/* Invertí, Contacto y Brokers: el bloque de la izquierda (etiqueta + título) arranca a la misma
+   altura que el texto de la derecha. */
+@media (min-width: 1081px) {
+  .rd .rd-invest-head, .rd .rd-sec-split { align-items: start; }
+}
