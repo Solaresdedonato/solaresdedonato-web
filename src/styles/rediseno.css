@@ -1371,3 +1371,11 @@ nav .nav-cta:hover { background: var(--dorado); color: var(--negro); }
 @media (min-width: 1081px) {
   .rd .rd-invest-head, .rd .rd-sec-split { align-items: start; }
 }
+
+/* Invertí, Contacto y Brokers: el bloque de la izquierda (etiqueta + título) queda levemente por
+   encima del texto de la derecha; el texto arranca a la altura del título grande. */
+@media (min-width: 1081px) {
+  .rd .rd-invest-head > .rd-muted,
+  .rd .rd-brokers .rd-sec-split > .rd-muted { margin-top: 36px; }
+  .rd .rd-contact .rd-sec-split > .rd-muted { margin-top: 14px; }
+}
