@@ -1261,13 +1261,20 @@ nav .nav-cta:hover { background: var(--dorado); color: var(--negro); }
 .rd-car-stage {
   position: relative; width: var(--car-ancho); aspect-ratio: 16 / 9; margin: 0 auto; overflow: hidden;
   background: #0d0d0d; border: 1px solid var(--rd-linea);
+  touch-action: pan-y; overscroll-behavior-x: contain;
 }
+/* Pila horizontal: la actual adelante; las ya vistas atrás, a la izquierda, más chicas y oscuras;
+   la siguiente espera afuera a la derecha y entra pasando por encima. */
 .rd-car-slide {
-  position: absolute; inset: 0; border: 0; padding: 0; background: none; cursor: zoom-in;
-  opacity: 0; pointer-events: none; transition: opacity 0.6s var(--rd-ease);
+  position: absolute; top: 4%; bottom: 4%; left: 12%; aspect-ratio: 3 / 2; border: 1px solid var(--rd-linea);
+  padding: 0; background: #0d0d0d; cursor: pointer; transform-origin: left center;
+  box-shadow: -18px 0 40px rgba(0, 0, 0, 0.55);
+  transition: transform 0.75s var(--rd-ease), filter 0.75s var(--rd-ease), opacity 0.75s var(--rd-ease);
 }
-.rd-car-slide.activa { opacity: 1; pointer-events: auto; }
-.rd-car-slide img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.rd-car-slide.activa { cursor: zoom-in; }
+.rd-car-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rd-car-flecha:disabled { opacity: 0.25; cursor: default; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .rd-car-slide { transition: none; } }
 .rd-car-flecha {
   position: absolute; top: 50%; translate: 0 -50%; z-index: 2; width: 54px; height: 54px; border-radius: 50%;
   border: 1px solid var(--dorado-borde); background: rgba(10, 10, 10, 0.55); color: var(--dorado);
@@ -1296,6 +1303,9 @@ nav .nav-cta:hover { background: var(--dorado); color: var(--negro); }
   .rd-car-flecha.prev { left: 8px; }
   .rd-car-flecha.next { right: 8px; }
   .rd-car-mini { width: 84px; }
+  /* En el celular la foto ocupa casi todo el ancho; la pila asoma apenas a la izquierda. */
+  .rd-car-stage { aspect-ratio: 3 / 2; }
+  .rd-car-slide { top: 6%; bottom: 6%; left: 7%; }
 }
 
 /* Ficha · "El proyecto": el párrafo principal va siempre arriba, a todo el ancho; debajo, los otros dos. */
@@ -1347,7 +1357,6 @@ nav .nav-cta:hover { background: var(--dorado); color: var(--negro); }
 }
 @keyframes rd-cursorEscribe { 50% { opacity: 0; } }
 
-
 /* Invertí, Contacto y Brokers: el texto de la derecha del encabezado arranca en la misma línea
    que la columna de abajo (2.ª tarjeta, "Dirección" y "Asesor dedicado"). El encabezado usa las
    mismas columnas que la fila de abajo. En tablet y celular no cambia (siguen en una columna). */
@@ -1360,7 +1369,6 @@ nav .nav-cta:hover { background: var(--dorado); color: var(--negro); }
   .rd-brokers .rd-sec-split > :first-child { grid-column: 1 / 3; }
   .rd-brokers .rd-sec-split > .rd-muted { grid-column: 3 / 5; }
 }
-
 
 /* Brokers: cada título de beneficio queda centrado a la altura de su ícono redondo. */
 .rd-brk-fila .rd-brk-ic { margin-top: 0; }
