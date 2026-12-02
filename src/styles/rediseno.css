@@ -1346,3 +1346,17 @@ nav .nav-cta:hover { background: var(--dorado); color: var(--negro); }
   background: var(--dorado); animation: rd-cursorEscribe 0.9s steps(1) infinite;
 }
 @keyframes rd-cursorEscribe { 50% { opacity: 0; } }
+
+
+/* Invertí, Contacto y Brokers: el texto de la derecha del encabezado arranca en la misma línea
+   que la columna de abajo (2.ª tarjeta, "Dirección" y "Asesor dedicado"). El encabezado usa las
+   mismas columnas que la fila de abajo. En tablet y celular no cambia (siguen en una columna). */
+@media (min-width: 1081px) {
+  .rd-invest .rd-invest-head { grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  .rd-contact .rd-sec-split { grid-template-columns: 1fr 1.2fr 1.6fr; column-gap: 40px; }
+  .rd-contact .rd-sec-split > :first-child { grid-column: 1 / 3; }
+  .rd-contact .rd-sec-split > .rd-muted { grid-column: 3; }
+  .rd-brokers .rd-sec-split { grid-template-columns: repeat(4, 1fr); column-gap: 32px; }
+  .rd-brokers .rd-sec-split > :first-child { grid-column: 1 / 3; }
+  .rd-brokers .rd-sec-split > .rd-muted { grid-column: 3 / 5; }
+}
