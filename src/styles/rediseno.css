@@ -1387,3 +1387,6 @@ nav .nav-cta:hover { background: var(--dorado); color: var(--negro); }
   .rd .rd-brokers .rd-sec-split > .rd-muted { margin-top: 36px; }
   .rd .rd-contact .rd-sec-split > .rd-muted { margin-top: 14px; }
 }
+
+/* Galería en pila: las flechas y el contador quedan siempre por encima de las fotos. */
+.rd-car-flecha, .rd-car-contador { z-index: 40; }
