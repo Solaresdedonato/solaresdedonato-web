@@ -1393,3 +1393,6 @@ nav .nav-cta:hover { background: var(--dorado); color: var(--negro); }
 
 /* Galería en pila: las fotos verticales se ven enteras (zoom out), con márgenes oscuros a los costados. */
 .rd-car-slide img.vertical { object-fit: contain; }
+
+/* Galería de la ficha: sin marco ni fondo alrededor, las fotos quedan sobre el fondo de la página. */
+.rd-car-stage { border: 0; background: transparent; }
