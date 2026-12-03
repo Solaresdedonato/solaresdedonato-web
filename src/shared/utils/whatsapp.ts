@@ -6,7 +6,7 @@ export const WHATSAPP_URL =
   'https://api.whatsapp.com/send?phone=5491151407693&text=Hola,%20vengo%20de%20la%20web%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20https://solaresdedonato.com.ar/'
 
 /** Saludo con el que arrancan los mensajes que mandan los formularios de la web. */
-export const SALUDO_WEB = 'Hola! Vengo de la WEB...'
+export const SALUDO_WEB = 'Hola! Vengo de la WEB'
 
 /** Arma el mensaje de un formulario: el saludo y después una línea por cada dato completado. */
 export function mensajeDesdeWeb(lineas: Array<string | null | undefined | false>): string {
