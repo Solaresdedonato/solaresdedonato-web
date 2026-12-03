@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { ISO_PAIS_DEFAULT, telefonoConCodigo, type IsoPais } from '@/shared/utils/telefono'
+import { abrirWhatsApp, mensajeDesdeWeb } from '@/shared/utils/whatsapp'
 import { CodigoPaisSelect } from './CodigoPaisSelect'
 
 const AMBIENTES = ['1', '2', '3', '4'] as const
 const ZONAS = ['Palermo', 'Villa Luro', 'Pinamar', 'Devoto'] as const
-
-const WHATSAPP_NUMBER = '5491151407693'
 
 export function QuickLeadForm() {
   const [ambientes, setAmbientes] = useState<string[]>([])
@@ -21,16 +20,21 @@ export function QuickLeadForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    const partes = [
-      'Hola, quiero información sobre desarrollos.',
-      ambientes.length ? `Busco departamentos de ${ambientes.join(', ')} ambiente(s).` : null,
-      zona ? `Mi zona de preferencia es ${zona}.` : null,
-      nombre ? `Mi nombre es ${nombre}.` : null,
-      email ? `Mi email es ${email}.` : null,
-      telefono ? `Mi teléfono es ${telefonoConCodigo(codigoPais, telefono)}.` : null,
-    ].filter(Boolean)
-    const texto = encodeURIComponent(partes.join(' '))
-    window.open(`https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${texto}`, '_blank', 'noreferrer')
+    const ordenados = [...ambientes].sort()
+    const tipo = ordenados.length
+      ? `Busco departamento de ${ordenados.slice(0, -1).join(', ')}${ordenados.length > 1 ? ' o ' : ''}${ordenados.at(-1)} ${
+          ordenados.length === 1 && ordenados[0] === '1' ? 'ambiente' : 'ambientes'
+        }.`
+      : null
+    abrirWhatsApp(
+      mensajeDesdeWeb([
+        tipo,
+        zona && `Zona de preferencia: ${zona}.`,
+        nombre && `Nombre: ${nombre.trim()}`,
+        email && `Email: ${email.trim()}`,
+        telefono && `Teléfono: ${telefonoConCodigo(codigoPais, telefono)}`,
+      ]),
+    )
   }
 
   return (

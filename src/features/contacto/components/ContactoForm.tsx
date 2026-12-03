@@ -3,11 +3,12 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { CodigoPaisSelect } from '@/components/CodigoPaisSelect'
 import { ISO_PAIS_DEFAULT, telefonoConCodigo, type IsoPais } from '@/shared/utils/telefono'
+import { abrirWhatsApp, mensajeDesdeWeb } from '@/shared/utils/whatsapp'
 import { contactoFormSchema, PROYECTOS_INTERES, type ContactoFormValues } from '../schemas/contacto.schema'
 import { useEnviarContacto } from '../hooks/useEnviarContacto'
 
 export function ContactoForm() {
-  const { enviar, isLoading, error, isSuccess } = useEnviarContacto()
+  const { enviar, isLoading } = useEnviarContacto()
   const [codigoPais, setCodigoPais] = useState<IsoPais>(ISO_PAIS_DEFAULT)
   const {
     register,
@@ -19,8 +20,24 @@ export function ContactoForm() {
     defaultValues: { nombre: '', apellido: '', email: '', telefono: '', proyectoInteres: '', mensaje: '' },
   })
 
-  const onSubmit = (values: ContactoFormValues) =>
-    enviar({ ...values, telefono: telefonoConCodigo(codigoPais, values.telefono) }, { onSuccess: () => reset() })
+  const [enviado, setEnviado] = useState(false)
+
+  const onSubmit = (values: ContactoFormValues) => {
+    const telefono = telefonoConCodigo(codigoPais, values.telefono)
+    // Primero WhatsApp (tiene que abrirse enseguida del clic para que el navegador no lo bloquee)…
+    abrirWhatsApp(
+      mensajeDesdeWeb([
+        values.proyectoInteres && `Me interesa: ${values.proyectoInteres}.`,
+        values.mensaje.trim(),
+        `Nombre: ${values.nombre.trim()} ${values.apellido.trim()}`,
+        `Email: ${values.email.trim()}`,
+        `Teléfono: ${telefono}`,
+      ]),
+    )
+    setEnviado(true)
+    // …y además queda guardada en el backoffice (Consultas), como respaldo.
+    enviar({ ...values, telefono }, { onSuccess: () => reset() })
+  }
 
   return (
     <form className="form-contacto" onSubmit={handleSubmit(onSubmit)} noValidate>
@@ -71,13 +88,14 @@ export function ContactoForm() {
         {errors.mensaje && <span style={{ color: '#d97b7b', fontSize: '0.72rem' }}>{errors.mensaje.message}</span>}
       </div>
 
-      {isSuccess && (
-        <p style={{ color: '#8fd19e', fontSize: '0.85rem' }}>¡Gracias! Recibimos tu consulta, te vamos a contactar a la brevedad.</p>
+      {enviado && (
+        <p style={{ color: '#8fd19e', fontSize: '0.85rem' }}>
+          ¡Gracias! Te abrimos WhatsApp con tu consulta: solo tenés que tocar enviar.
+        </p>
       )}
-      {error && <p style={{ color: '#d97b7b', fontSize: '0.85rem' }}>{error.message}</p>}
 
       <button type="submit" className="btn-form" disabled={isLoading}>
-        {isLoading ? 'Enviando…' : 'Enviar consulta'}
+        {isLoading ? 'Enviando…' : 'Enviar consulta por WhatsApp'}
       </button>
     </form>
   )
