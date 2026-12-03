@@ -18,9 +18,9 @@ const WHEEL_PAUSA_MS = 220
 const PILA = 3
 
 /**
- * Carrusel de la ficha en forma de pila horizontal: la foto siguiente entra desde la derecha
- * y pasa por encima de la actual, que queda atrás apilada a la izquierda (como las tarjetas de
- * "En pozo", pero de costado). Se avanza deslizando de costado con el pad o el dedo, con las
+ * Carrusel de la ficha en forma de rueda: la foto actual adelante, las anteriores apiladas a la
+ * izquierda y las siguientes a la derecha (como las tarjetas de "En pozo", pero de costado).
+ * Es un círculo: después de la última vuelve a la primera. Se avanza deslizando de costado con el pad o el dedo, con las
  * flechas, con el teclado (← →) o tocando una miniatura. El scroll vertical de la página no se toca.
  * Al tocar la foto se abre el visor a pantalla completa.
  */
@@ -33,8 +33,10 @@ export function CarruselFotos({ fotos, nombre, onAmpliar }: CarruselFotosProps) 
   const total = fotos.length
   const hayVarias = total > 1
 
-  const ir = (i: number) => setIndex(Math.min(Math.max(i, 0), total - 1))
-  const mover = (paso: number) => setIndex((actual) => Math.min(Math.max(actual + paso, 0), total - 1))
+  // Es un círculo: después de la última vuelve a la primera, y antes de la primera está la última.
+  const vuelta = (i: number) => ((i % total) + total) % total
+  const ir = (i: number) => setIndex(vuelta(i))
+  const mover = (paso: number) => setIndex((actual) => vuelta(actual + paso))
 
   // La miniatura activa se mantiene a la vista moviendo solo la tira (no la página).
   useEffect(() => {
@@ -80,15 +82,22 @@ export function CarruselFotos({ fotos, nombre, onAmpliar }: CarruselFotosProps) 
   const src = (u: string, ancho: 640 | 1920) => imagenOptima(mediaUrl(u), ancho) ?? mediaUrl(u)
 
   // Posición de cada foto según su distancia a la actual.
+  // Las anteriores quedan apiladas a la izquierda y las siguientes a la derecha, como una rueda.
   const estilo = (k: number): CSSProperties => {
-    if (k > 0) return { transform: 'translateX(115%)', zIndex: 20 + k, opacity: k === 1 ? 1 : 0 }
-    const d = -k
+    const d = Math.abs(k)
+    if (d === 0) return { transform: 'none', zIndex: 20, opacity: 1 }
+    const lado = k < 0 ? -1 : 1
     return {
-      transform: d === 0 ? 'none' : `translateX(${-4.2 * d}%) scale(${1 - 0.07 * d})`,
-      filter: d === 0 ? 'none' : `brightness(${1 - 0.2 * d})`,
+      transform: `translateX(${lado * 7.7 * d}%) scale(${1 - 0.07 * d})`,
+      filter: `brightness(${1 - 0.2 * d})`,
       zIndex: 20 - d,
       opacity: d > PILA ? 0 : 1,
     }
+  }
+  // Distancia de cada foto a la actual dando la vuelta por el lado más corto del círculo.
+  const distancia = (i: number) => {
+    const k = vuelta(i - index)
+    return k > total / 2 ? k - total : k
   }
 
   return (
@@ -119,9 +128,9 @@ export function CarruselFotos({ fotos, nombre, onAmpliar }: CarruselFotosProps) 
         }}
       >
         {fotos.map((u, i) => {
-          const k = i - index
-          // Solo se montan la actual, la siguiente y las apiladas atrás: carga rápida aunque haya muchas fotos.
-          if (k > 2 || k < -(PILA + 1)) return null
+          const k = distancia(i)
+          // Solo se montan la actual y las apiladas a los costados: carga rápida aunque haya muchas fotos.
+          if (Math.abs(k) > PILA + 1) return null
           return (
             <button
               key={u}
@@ -150,10 +159,10 @@ export function CarruselFotos({ fotos, nombre, onAmpliar }: CarruselFotosProps) 
 
         {hayVarias && (
           <>
-            <button type="button" className="rd-car-flecha prev" onClick={() => ir(index - 1)} disabled={index === 0} aria-label="Foto anterior">
+            <button type="button" className="rd-car-flecha prev" onClick={() => ir(index - 1)} aria-label="Foto anterior">
               ←
             </button>
-            <button type="button" className="rd-car-flecha next" onClick={() => ir(index + 1)} disabled={index === total - 1} aria-label="Foto siguiente">
+            <button type="button" className="rd-car-flecha next" onClick={() => ir(index + 1)} aria-label="Foto siguiente">
               →
             </button>
           </>
