@@ -1263,12 +1263,12 @@ nav .nav-cta:hover { background: var(--dorado); color: var(--negro); }
   background: #0d0d0d; border: 1px solid var(--rd-linea);
   touch-action: pan-y; overscroll-behavior-x: contain;
 }
-/* Pila horizontal: la actual adelante; las ya vistas atrás, a la izquierda, más chicas y oscuras;
-   la siguiente espera afuera a la derecha y entra pasando por encima. */
+/* Rueda de fotos: la actual adelante y centrada; las anteriores apiladas a la izquierda y las
+   siguientes a la derecha, más chicas y oscuras. Da la vuelta sin fin. */
 .rd-car-slide {
-  position: absolute; top: 4%; bottom: 4%; left: 12%; aspect-ratio: 3 / 2; border: 1px solid var(--rd-linea);
-  padding: 0; background: #0d0d0d; cursor: pointer; transform-origin: left center;
-  box-shadow: -18px 0 40px rgba(0, 0, 0, 0.55);
+  position: absolute; top: 4%; bottom: 4%; left: 11.2%; aspect-ratio: 3 / 2; border: 1px solid var(--rd-linea);
+  padding: 0; background: #0d0d0d; cursor: pointer; transform-origin: center;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
   transition: transform 0.75s var(--rd-ease), filter 0.75s var(--rd-ease), opacity 0.75s var(--rd-ease);
 }
 .rd-car-slide.activa { cursor: zoom-in; }
@@ -1305,7 +1305,7 @@ nav .nav-cta:hover { background: var(--dorado); color: var(--negro); }
   .rd-car-mini { width: 84px; }
   /* En el celular la foto ocupa casi todo el ancho; la pila asoma apenas a la izquierda. */
   .rd-car-stage { aspect-ratio: 3 / 2; }
-  .rd-car-slide { top: 6%; bottom: 6%; left: 7%; }
+  .rd-car-slide { top: 6%; bottom: 6%; left: 6%; }
 }
 
 /* Ficha · "El proyecto": el párrafo principal va siempre arriba, a todo el ancho; debajo, los otros dos. */
