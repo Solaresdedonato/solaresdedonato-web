@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
   "images": {
     "sizes": [256, 640, 1080, 1920, 2560],
     "formats": ["image/avif", "image/webp"],
@@ -8,6 +9,32 @@
       { "protocol": "https", "hostname": "api-production-f429.up.railway.app" }
     ]
   },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "solaresdedonato-web.vercel.app" }],
+      "destination": "https://solaresdedonato.com.ar/:path*",
+      "permanent": true
+    },
+    { "source": "/desarrollos/julian-alvarez-1129", "destination": "/desarrollos/julian-alvarez", "permanent": true },
+    { "source": "/desarrollos/av-rivadavia-9956", "destination": "/desarrollos/solares-x", "permanent": true },
+    { "source": "/desarrollos/av-cordoba-5501", "destination": "/desarrollos/solares-palermo-ii", "permanent": true },
+    { "source": "/desarrollos", "destination": "/#desarrollos", "permanent": true },
+    { "source": "/nuestros-desarrollos", "destination": "/#desarrollos", "permanent": true },
+    { "source": "/villa-luro", "destination": "/#desarrollos", "permanent": true },
+    { "source": "/barrio-palermo", "destination": "/#desarrollos", "permanent": true },
+    { "source": "/sobre-nosotros", "destination": "/#nosotros", "permanent": true },
+    { "source": "/contacto", "destination": "/#contacto", "permanent": true },
+    { "source": "/renta-fija-garantizada", "destination": "/#invertir", "permanent": true },
+    { "source": "/invertir-en-renta-fija", "destination": "/#invertir", "permanent": true },
+    { "source": "/tokenizacion-de-inmuebles-en-argentina", "destination": "/#invertir", "permanent": true },
+    { "source": "/pinamar-norte", "destination": "/desarrollos/pinamar-norte", "permanent": true },
+    { "source": "/noticias/:path*", "destination": "/", "permanent": true },
+    { "source": "/category/:path*", "destination": "/", "permanent": true },
+    { "source": "/author/:path*", "destination": "/", "permanent": true },
+    { "source": "/geocodificacion", "destination": "/", "permanent": true },
+    { "source": "/elementor-hf/:path*", "destination": "/", "permanent": true }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
   "headers": [
     {

@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /backoffice
 
-Sitemap: https://solaresdedonato-web.vercel.app/sitemap.xml
+Sitemap: https://solaresdedonato.com.ar/sitemap.xml

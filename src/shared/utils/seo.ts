@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 
 /** Dominio público de la web. Al conectar solaresdedonato.com.ar, cambiarlo acá (y en index.html,
  *  public/robots.txt y public/sitemap.xml). */
-export const SITIO_URL = 'https://solaresdedonato-web.vercel.app'
+export const SITIO_URL = 'https://solaresdedonato.com.ar'
 
 interface MetaDePagina {
   titulo: string
