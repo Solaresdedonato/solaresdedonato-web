@@ -11,6 +11,12 @@
   },
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "solaresdedonato-web.vercel.app" }],
+      "destination": "https://solaresdedonato.com.ar/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "solaresdedonato-web.vercel.app" }],
       "destination": "https://solaresdedonato.com.ar/:path*",
